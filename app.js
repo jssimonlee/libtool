@@ -149,7 +149,8 @@
               el('span', { 'class': 'nav-name', text: t.name }),
               el('span', { 'class': 'nav-meta' }, [
                 el('span', { text: t.category }),
-                opened ? el('span', { 'class': 'opened', text: '열림' }) : null
+                opened ? el('span', { 'class': 'opened', text: '열림' })
+                  : t.external ? el('span', { 'class': 'opened', text: '새 탭' }) : null
               ])
             ]),
             sourceLink(t),
@@ -192,7 +193,7 @@
         list.length ? el('ul', { 'class': 'cards' }, list.map(function (t) {
           return el('li', { 'class': 'card' }, [
             el('div', { 'class': 'card-top' }, [
-              el('span', { 'class': 'category', text: t.category }),
+              el('span', { 'class': 'category', text: t.category + (t.external ? ' · 새 탭에서 열림' : '') }),
               favoriteButton(t, 'card-star-')
             ]),
             el('h3', {}, [toolLink(t, 'card-link', 'card-', [el('span', { text: t.name })])]),
@@ -261,6 +262,7 @@
 
     // 새로고침은 iframe을 새로 만든다. 다른 출처의 화면은 reload()를 부를 수 없다.
     tab.reload = function () {
+      if (tool.external) return; // 창 안에 넣을 수 없는 도구는 안내 화면만 보여준다.
       clearTimeout(tab.timer);
       if (tab.frame) tab.frame.remove();
       notice.hidden = true;
@@ -294,10 +296,11 @@
       el('div', { 'class': 'toolbar' }, [
         el('p', { 'class': 'toolbar-text' }, [
           el('span', { text: tool.description }),
-          el('span', { 'class': 'hint', text: '화면이 비어 있으면 새 탭에서 여세요.' })
+          tool.external ? null
+            : el('span', { 'class': 'hint', text: '화면이 비어 있으면 새 탭에서 여세요.' })
         ]),
         sourceLink(tool),
-        el('button', {
+        tool.external ? null : el('button', {
           type: 'button', 'class': 'btn', text: '새로고침',
           'aria-label': tool.name + ' 새로고침', title: '입력한 내용이 지워질 수 있습니다',
           onclick: function () { tab.reload(); }
@@ -308,6 +311,14 @@
       stage
     ]);
     stage.appendChild(loading);
+    if (tool.external) {
+      loading.hidden = true;
+      stage.appendChild(el('div', { 'class': 'external-box' }, [
+        el('p', { text: '이 도구는 사이트 보안 설정 때문에 이 창 안에 넣을 수 없습니다.' }),
+        el('p', { 'class': 'external-sub', text: '아래 버튼을 누르면 새 탭에서 열립니다.' }),
+        newTabLink('btn btn-primary')
+      ]));
+    }
     panels.appendChild(tab.panel);
     openTabs.push(tab);
     tab.reload();

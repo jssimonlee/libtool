@@ -8,6 +8,7 @@
  * url         도구 주소 (https://)
  * category    분류
  * source      소스 저장소 주소 (없으면 줄을 생략)
+ * external    true면 창 안에 넣지 않고 새 탭에서 연다 (사이트가 iframe 삽입을 막는 경우)
  */
 window.LIBTOOL_TOOLS = [
   {
@@ -22,7 +23,8 @@ window.LIBTOOL_TOOLS = [
     name: '도서관 소장 확인 (수서용)',
     description: '도서 구입 전 ISBN으로 화성시 도서관 소장 여부를 확인합니다.',
     url: 'https://hsbook.pages.dev/',
-    category: '수서'
+    category: '수서',
+    external: true
   },
   {
     id: 'liblect',
