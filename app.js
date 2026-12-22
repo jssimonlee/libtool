@@ -10,16 +10,17 @@
   var byId = new Map(tools.map(function (t) { return [t.id, t]; }));
 
   function $(id) { return document.getElementById(id); }
-  var sidebar = $('app-sidebar');
   var backdrop = $('app-backdrop');
   var workspace = $('app-workspace');
   var search = $('app-search');
   var nav = $('app-nav');
-  var tabbar = $('app-tabs');
+  var tablist = $('app-tabs');
+  var current = $('app-current');
   var panels = $('app-panels');
   var home = $('panel-home');
   var live = $('app-live');
   var menuToggle = $('menu-toggle');
+  var menuFab = $('menu-fab');
   var themeToggle = $('theme-toggle');
   var narrow = window.matchMedia('(max-width: 800px)');
 
@@ -43,7 +44,7 @@
   /* ---------- 상태 ---------- */
   var favorites = loadIds('favorites');
   var recent = loadIds('recent');
-  var openTabs = []; // { id, panel, frame, timer }
+  var openTabs = []; // { id, panel, frame, timer, reload }
   var active = HOME;
 
   /* ---------- DOM 도우미 ---------- */
@@ -60,18 +61,46 @@
     return node;
   }
 
+  // 모든 아이콘은 24x24 칸에 선으로 그린다.
+  var ICONS = {
+    // 도구 아이콘 (tools.js의 icon 값)
+    'tag': 'M3.500 4.500v7.200a2 2 0 0 0 .6 1.400l7.400 7.400a2 2 0 0 0 2.800 0l6.200-6.200a2 2 0 0 0 0-2.800l-7.400-7.400a2 2 0 0 0-1.400-.6H4.500a1 1 0 0 0-1 1zM8 8h.01',
+    'book-search': 'M12 6.500C10 5 7 4.500 3 4.500v13c4 0 7 .5 9 2M12 6.500C14 5 17 4.500 21 4.500V10M12 6.500v13M17 12.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.200 17.700l2.300 2.300',
+    'calendar-chat': 'M20 10V6.500A1.500 1.500 0 0 0 18.500 5h-13A1.500 1.500 0 0 0 4 6.500v12A1.500 1.500 0 0 0 5.500 20H9M4 9.500h16M8 3v4M16 3v4M13 13h7a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-3.500L14 21v-2h-1a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z',
+    'table-clock': 'M20 10V5.500A1.500 1.500 0 0 0 18.500 4h-14A1.500 1.500 0 0 0 3 5.500v12A1.500 1.500 0 0 0 4.500 19H10M3 9h17M3 14h7.500M9 9v10M17 12.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM17 14.800V17l1.600 1',
+    'calendar-check': 'M5.500 5h13A1.500 1.500 0 0 1 20 6.500v12a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500v-12A1.500 1.500 0 0 1 5.500 5zM4 9.500h16M8 3v4M16 3v4M8.800 14.600l2.200 2.200 4.200-4.200'
+  };
+  var ICON_HOME = 'M4 11l8-7 8 7M6 9.500V20h4.500v-5.500h3V20H18V9.500';
+  var ICON_STAR = 'M12 3.400l2.600 5.500 6 .8-4.400 4.200 1.100 6-5.300-2.900-5.300 2.900 1.100-6-4.400-4.200 6-.8z';
+  var ICON_CLOSE = 'M6.500 6.500l11 11M17.500 6.500l-11 11';
+  var ICON_RELOAD = 'M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15';
+  var ICON_NEW_TAB = 'M14 4h6v6M20 4l-9 9M18 13.500V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.500';
+  var ICON_CODE = 'M8.500 7l-5 5 5 5M15.500 7l5 5-5 5';
+  var ICON_MOON = 'M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z';
+  var ICON_SUN = 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400';
+
   function icon(path) {
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 20 20');
+    svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('aria-hidden', 'true');
     var p = document.createElementNS(ns, 'path');
     p.setAttribute('d', path);
     svg.appendChild(p);
     return svg;
   }
-  var ICON_STAR = 'M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.800 8.100l5-.7z';
-  var ICON_CLOSE = 'M5.500 5.500l9 9M14.500 5.500l-9 9';
+
+  // 도구 고유 색을 CSS 변수로 넘긴다. 밝은/어두운 화면별 색은 style.css의 .tinted가 만든다.
+  function tint(tool) { return tool.color ? '--tool: ' + tool.color : null; }
+
+  // 색 바탕의 도구 아이콘. 그림이 없는 도구는 이름 첫 글자를 보여준다.
+  function toolIcon(tool) {
+    var path = Object.prototype.hasOwnProperty.call(ICONS, tool.icon) ? ICONS[tool.icon] : null;
+    return el('span', {
+      'class': 'tool-icon tinted', style: tint(tool), 'aria-hidden': 'true',
+      text: path ? null : Array.from(tool.name)[0]
+    }, [path ? icon(path) : null]);
+  }
 
   // 다시 그려도 키보드 포커스가 사라지지 않도록 data-key로 되찾는다.
   function redraw(container, nodes) {
@@ -90,6 +119,7 @@
 
   function normalize(s) { return s.normalize('NFC').toLowerCase(); }
 
+  // 검색어에 맞는 도구. 즐겨찾기가 앞에 온다.
   function visibleTools() {
     var words = normalize(search.value).split(/\s+/).filter(Boolean);
     var matched = tools.filter(function (t) {
@@ -102,9 +132,8 @@
   }
 
   // 일반 클릭은 앱 안의 탭으로, Ctrl/Cmd/가운데 클릭은 브라우저 기본 동작으로 둔다.
-  function toolLink(tool, cls, key, children) {
-    return el('a', {
-      'class': cls,
+  function toolLink(tool, attrs, key, children) {
+    return el('a', Object.assign({
       href: '#' + tool.id,
       'data-key': key + tool.id,
       'aria-current': active === tool.id ? 'page' : null,
@@ -113,7 +142,7 @@
         e.preventDefault();
         chooseTool(tool.id);
       }
-    }, children);
+    }, attrs), children);
   }
 
   function favoriteButton(tool, key) {
@@ -129,40 +158,54 @@
     }, [icon(ICON_STAR)]);
   }
 
-  function sourceLink(tool) {
-    return tool.source ? el('a', {
-      'class': 'source', href: tool.source, target: '_blank', rel: 'noopener',
-      'aria-label': tool.name + ' 소스 보기 (새 탭)', text: '소스 보기'
-    }) : null;
-  }
-
   function renderNav() {
     var list = visibleTools();
-    function group(title, items) {
-      if (!items.length) return null;
-      return el('section', {}, [
-        el('h2', { text: title }),
-        el('ul', {}, items.map(function (t) {
-          var opened = Boolean(findTab(t.id));
-          return el('li', { 'class': active === t.id ? 'is-active' : null }, [
-            toolLink(t, 'nav-link', 'nav-', [
-              el('span', { 'class': 'nav-name', text: t.name }),
-              el('span', { 'class': 'nav-meta' }, [
-                el('span', { text: t.category }),
-                opened ? el('span', { 'class': 'opened', text: '열림' })
-                  : t.external ? el('span', { 'class': 'opened', text: '새 탭' }) : null
-              ])
-            ]),
-            sourceLink(t),
-            favoriteButton(t, 'nav-star-')
-          ]);
-        }))
-      ]);
-    }
     redraw(nav, [
-      group('즐겨찾기', list.filter(function (t) { return isFavorite(t.id); })),
-      group('도구', list.filter(function (t) { return !isFavorite(t.id); })),
-      list.length ? null : el('p', { 'class': 'empty', text: '검색 결과가 없습니다.' })
+      el('h2', { 'class': 'side-title', text: search.value.trim() ? '검색 결과 ' + list.length + '개' : '전체 도구' }),
+      list.length ? el('ul', {}, list.map(function (t) {
+        var cls = [active === t.id ? 'is-active' : '', findTab(t.id) ? 'is-open' : ''].join(' ').trim();
+        return el('li', { 'class': cls || null }, [
+          toolLink(t, {
+            'class': 'nav-link',
+            title: t.name + ' · ' + t.category,
+            'aria-label': t.name + (t.external ? ' (새 탭에서 열림)' : '')
+          }, 'nav-', [
+            toolIcon(t),
+            el('span', { 'class': 'label', text: t.name }),
+            t.external ? el('span', { 'class': 'label badge', text: '새 탭' }) : null
+          ]),
+          favoriteButton(t, 'nav-star-')
+        ]);
+      })) : el('p', { 'class': 'empty', text: '검색 결과가 없습니다.' })
+    ]);
+  }
+
+  function card(t) {
+    return el('li', { 'class': 'card tinted', style: tint(t) }, [
+      el('div', { 'class': 'card-head' }, [
+        toolIcon(t),
+        favoriteButton(t, 'card-star-')
+      ]),
+      el('div', { 'class': 'card-body' }, [
+        el('div', { 'class': 'chips' }, [
+          el('span', { 'class': 'chip', text: t.category }),
+          t.external ? el('span', { 'class': 'chip chip-line' }, [
+            icon(ICON_NEW_TAB), el('span', { text: '새 탭에서 열림' })
+          ]) : null
+        ]),
+        el('h3', {}, [toolLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])]),
+        el('p', { text: t.description }),
+        el('div', { 'class': 'card-foot' }, [
+          el('span', { 'class': 'card-go', 'aria-hidden': 'true' }, [
+            el('span', { text: '열기' }), el('span', { 'class': 'arrow', text: '→' })
+          ]),
+          t.source ? el('a', {
+            'class': 'source', href: t.source, target: '_blank', rel: 'noopener',
+            'data-key': 'card-source-' + t.id,
+            'aria-label': t.name + ' 소스 보기 (새 탭)', text: '소스 보기'
+          }) : null
+        ])
+      ])
     ]);
   }
 
@@ -172,16 +215,19 @@
     var showRecent = !query && recent.length > 0;
 
     redraw(home, [
-      el('h1', { text: APP_NAME }),
-      el('p', { 'class': 'lead', text: '도구를 고르면 이 창 안에 탭으로 열립니다. 탭을 오가도 입력한 내용은 그대로 남습니다.' }),
+      el('header', { 'class': 'hero' }, [
+        el('h1', { text: APP_NAME }),
+        el('p', { 'class': 'lead', text: '도서관 업무에 쓰는 도구 ' + tools.length + '개를 한곳에 모았습니다. 도구를 오가도 입력한 내용은 그대로 남습니다.' })
+      ]),
       showRecent ? el('section', { 'class': 'recent' }, [
         el('div', { 'class': 'section-head' }, [
           el('h2', { text: '최근 사용' }),
           el('button', { type: 'button', 'class': 'text-btn', text: '기록 지우기', onclick: clearRecent })
         ]),
         el('ul', {}, recent.map(function (id) {
+          var t = byId.get(id);
           return el('li', {}, [
-            toolLink(byId.get(id), 'recent-link', 'recent-', [el('span', { text: byId.get(id).name })])
+            toolLink(t, { 'class': 'recent-link' }, 'recent-', [toolIcon(t), el('span', { text: t.name })])
           ]);
         }))
       ]) : null,
@@ -190,23 +236,14 @@
           el('h2', { text: query ? '‘' + query + '’ 검색 결과 ' + list.length + '개' : '전체 도구' }),
           query ? el('button', { type: 'button', 'class': 'text-btn', text: '검색 지우기', onclick: function () { setQuery(''); } }) : null
         ]),
-        list.length ? el('ul', { 'class': 'cards' }, list.map(function (t) {
-          return el('li', { 'class': 'card' }, [
-            el('div', { 'class': 'card-top' }, [
-              el('span', { 'class': 'category', text: t.category + (t.external ? ' · 새 탭에서 열림' : '') }),
-              favoriteButton(t, 'card-star-')
-            ]),
-            el('h3', {}, [toolLink(t, 'card-link', 'card-', [el('span', { text: t.name })])]),
-            el('p', { text: t.description }),
-            sourceLink(t)
-          ]);
-        })) : el('p', { 'class': 'empty', text: '이름, 설명, 분류에 맞는 도구가 없습니다.' })
+        list.length ? el('ul', { 'class': 'cards' }, list.map(card))
+          : el('p', { 'class': 'empty', text: '이름, 설명, 분류에 맞는 도구가 없습니다.' })
       ])
     ]);
   }
 
   function renderTabs() {
-    function tab(id, label) {
+    function tab(id, label, mark) {
       var selected = active === id;
       return el('div', { 'class': 'tab' + (selected ? ' is-active' : ''), role: 'presentation' }, [
         el('button', {
@@ -214,9 +251,14 @@
           'data-key': 'tab-' + id, 'data-tab': id,
           'aria-selected': String(selected), 'aria-controls': 'panel-' + id,
           'aria-keyshortcuts': id === HOME ? null : 'Delete',
-          tabindex: selected ? '0' : '-1', title: label, text: label,
-          onclick: function () { activate(id, 'push'); }
-        }),
+          'aria-label': label,
+          tabindex: selected ? '0' : '-1', title: label,
+          onclick: function () {
+            closeDrawer();
+            activate(id, 'push');
+            focusActive();
+          }
+        }, [mark, el('span', { 'class': 'label', text: label })]),
         id === HOME ? null : el('button', {
           type: 'button', 'class': 'icon-btn tab-close', 'data-key': 'close-' + id,
           'aria-label': label + ' 탭 닫기', title: '탭 닫기',
@@ -224,32 +266,80 @@
         }, [icon(ICON_CLOSE)])
       ]);
     }
-    redraw(tabbar, [tab(HOME, '홈')].concat(openTabs.map(function (t) {
-      return tab(t.id, byId.get(t.id).name);
+    var scroll = tablist.scrollTop;
+    redraw(tablist, [
+      tab(HOME, '홈', el('span', { 'class': 'tool-icon home-icon', 'aria-hidden': 'true' }, [icon(ICON_HOME)]))
+    ].concat(openTabs.map(function (t) {
+      var tool = byId.get(t.id);
+      return tab(t.id, tool.name, toolIcon(tool));
     })));
-    var current = tabbar.querySelector('.is-active');
-    if (current) current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    tablist.scrollTop = scroll;
+    showInTablist(tablist.querySelector('.is-active'));
+  }
+
+  // scrollIntoView는 화면 밖 서랍까지 끌어올 수 있어 목록만 직접 스크롤한다.
+  function showInTablist(row) {
+    if (!row) return;
+    var top = row.offsetTop;
+    var bottom = top + row.offsetHeight;
+    if (top < tablist.scrollTop) tablist.scrollTop = top;
+    else if (bottom > tablist.scrollTop + tablist.clientHeight) tablist.scrollTop = bottom - tablist.clientHeight;
+  }
+
+  // 지금 보고 있는 도구의 동작 버튼 (새로고침, 새 탭, 소스)
+  function renderCurrent() {
+    var tab = findTab(active);
+    var tool = byId.get(active);
+    current.hidden = !tab;
+    if (!tab) {
+      current.replaceChildren();
+      return;
+    }
+    function link(key, href, text, label, title, path) {
+      return el('a', {
+        'class': 'side-btn', 'data-key': key, href: href, target: '_blank', rel: 'noopener',
+        'aria-label': tool.name + ' ' + label, title: title
+      }, [icon(path), el('span', { 'class': 'label', text: text })]);
+    }
+    redraw(current, [
+      el('h2', { 'class': 'side-title', text: '현재 도구' }),
+      el('div', { 'class': 'actions' }, [
+        tool.external ? null : el('button', {
+          type: 'button', 'class': 'side-btn', 'data-key': 'current-reload',
+          'aria-label': tool.name + ' 새로고침', title: '새로고침 (입력한 내용이 지워질 수 있습니다)',
+          onclick: function () {
+            closeDrawer();
+            tab.reload();
+            if (narrow.matches) focusActive();
+          }
+        }, [icon(ICON_RELOAD), el('span', { 'class': 'label', text: '새로고침' })]),
+        link('current-open', tool.url, '새 탭', '새 탭에서 열기',
+          tool.external ? '새 탭에서 열기' : '새 탭에서 열기 (화면이 비어 있을 때도 누르세요)', ICON_NEW_TAB),
+        tool.source ? link('current-source', tool.source, '소스', '소스 보기 (새 탭)', '소스 보기', ICON_CODE) : null
+      ])
+    ]);
   }
 
   function render() {
     renderNav();
     renderHome();
     renderTabs();
+    renderCurrent();
   }
 
   /* ---------- 도구 화면(iframe) ---------- */
   function createTab(tool) {
     var tab = { id: tool.id, frame: null, timer: 0 };
-    var stage = el('div', { 'class': 'stage' });
-    var loading = el('div', { 'class': 'loading' }, [
+    // 불러오는 중 표시와 안내는 화면 위에 겹쳐 띄워 도구 높이를 줄이지 않는다.
+    var loading = el('div', { 'class': 'toast loading', hidden: true }, [
       el('span', { 'class': 'spinner', 'aria-hidden': 'true' }),
       el('span', { text: '도구를 불러오는 중입니다' })
     ]);
-    var notice = el('div', { 'class': 'notice', role: 'alert', hidden: true });
+    var notice = el('div', { 'class': 'toast notice', role: 'alert', hidden: true });
 
-    function newTabLink(cls) {
+    function openLink() {
       return el('a', {
-        'class': cls, href: tool.url, target: '_blank', rel: 'noopener',
+        'class': 'btn btn-primary', href: tool.url, target: '_blank', rel: 'noopener',
         'aria-label': tool.name + ' 새 탭에서 열기', text: '새 탭에서 열기'
       });
     }
@@ -278,47 +368,36 @@
       });
       tab.frame = frame;
       frame.src = tool.url;
-      stage.appendChild(frame);
+      tab.panel.appendChild(frame);
       tab.timer = setTimeout(function () {
         loading.hidden = true;
         notice.hidden = false;
         notice.replaceChildren(
           el('span', { text: '화면이 뜨지 않으면 새 탭에서 여세요.' }),
-          newTabLink('btn btn-primary')
+          openLink(),
+          el('button', {
+            type: 'button', 'class': 'icon-btn', 'aria-label': '안내 닫기', title: '안내 닫기',
+            onclick: function () {
+              notice.hidden = true;
+              tab.panel.focus({ preventScroll: true });
+            }
+          }, [icon(ICON_CLOSE)])
         );
       }, LOAD_TIMEOUT_MS);
     };
 
     tab.panel = el('section', {
       'class': 'tool-panel', id: 'panel-' + tool.id, role: 'tabpanel',
-      'aria-labelledby': 'tab-' + tool.id
-    }, [
-      el('div', { 'class': 'toolbar' }, [
-        el('p', { 'class': 'toolbar-text' }, [
-          el('span', { text: tool.description }),
-          tool.external ? null
-            : el('span', { 'class': 'hint', text: '화면이 비어 있으면 새 탭에서 여세요.' })
-        ]),
-        sourceLink(tool),
-        tool.external ? null : el('button', {
-          type: 'button', 'class': 'btn', text: '새로고침',
-          'aria-label': tool.name + ' 새로고침', title: '입력한 내용이 지워질 수 있습니다',
-          onclick: function () { tab.reload(); }
-        }),
-        newTabLink('btn')
-      ]),
-      notice,
-      stage
-    ]);
-    stage.appendChild(loading);
-    if (tool.external) {
-      loading.hidden = true;
-      stage.appendChild(el('div', { 'class': 'external-box' }, [
+      'aria-labelledby': 'tab-' + tool.id, tabindex: '-1'
+    }, tool.external ? [
+      el('div', { 'class': 'external-box' }, [
+        toolIcon(tool),
+        el('h2', { text: tool.name }),
         el('p', { text: '이 도구는 사이트 보안 설정 때문에 이 창 안에 넣을 수 없습니다.' }),
         el('p', { 'class': 'external-sub', text: '아래 버튼을 누르면 새 탭에서 열립니다.' }),
-        newTabLink('btn btn-primary')
-      ]));
-    }
+        openLink()
+      ])
+    ] : [loading, notice]);
     panels.appendChild(tab.panel);
     openTabs.push(tab);
     tab.reload();
@@ -363,12 +442,13 @@
     search.value = '';
     closeDrawer();
     activate(id, 'push');
-    focusTab(id);
+    focusActive();
   }
 
-  function focusTab(id) {
-    var btn = $('tab-' + id);
-    if (btn) btn.focus({ preventScroll: true });
+  // 좁은 화면에서 서랍이 닫혀 있으면 탭이 보이지 않으므로 화면 쪽으로 포커스를 보낸다.
+  function focusActive() {
+    var target = narrow.matches && !drawerIsOpen() ? $('panel-' + active) : $('tab-' + active);
+    if (target) target.focus({ preventScroll: true });
   }
 
   function closeTab(id) {
@@ -384,7 +464,7 @@
     } else {
       render();
     }
-    focusTab(active);
+    focusActive();
   }
 
   function fromHash() {
@@ -441,17 +521,26 @@
       setQuery('');
     }
   });
+  $('rail-search').addEventListener('click', focusSearch);
 
-  /* ---------- 사이드바 ---------- */
+  /* ---------- 사이드바 ----------
+   * 넓은 화면: 펼침 <-> 아이콘만 남는 레일. 좁은 화면: 서랍. */
   function drawerIsOpen() { return document.body.classList.contains('drawer-open'); }
+  function isCollapsed() { return document.body.classList.contains('sidebar-collapsed'); }
 
   function syncMenu() {
-    var shown = narrow.matches ? drawerIsOpen() : !document.body.classList.contains('sidebar-collapsed');
-    menuToggle.setAttribute('aria-expanded', String(shown));
-    backdrop.hidden = !(narrow.matches && drawerIsOpen());
-    workspace.inert = narrow.matches && drawerIsOpen();
+    var drawer = narrow.matches && drawerIsOpen();
+    var label = narrow.matches ? '메뉴 닫기' : isCollapsed() ? '메뉴 펼치기' : '메뉴 접기';
+    menuToggle.setAttribute('aria-label', label);
+    menuToggle.title = label;
+    menuToggle.setAttribute('aria-expanded', String(narrow.matches ? drawer : !isCollapsed()));
+    menuFab.setAttribute('aria-expanded', String(drawer));
+    backdrop.hidden = !drawer;
+    workspace.inert = drawer;
   }
   function setCollapsed(on) {
+    // 접힌 메뉴에서는 검색어가 보이지 않으므로 목록이 걸러진 채 남지 않게 지운다.
+    if (on && search.value) setQuery('');
     document.body.classList.toggle('sidebar-collapsed', on);
     save('collapsed', on);
     syncMenu();
@@ -464,24 +553,33 @@
     document.body.classList.remove('drawer-open');
     syncMenu();
   }
+  function dismissDrawer() {
+    closeDrawer();
+    menuFab.focus();
+  }
 
   menuToggle.addEventListener('click', function () {
-    if (narrow.matches) {
-      openDrawer();
-      $('brand-link').focus();
-    } else {
-      setCollapsed(!document.body.classList.contains('sidebar-collapsed'));
-    }
+    if (narrow.matches) dismissDrawer();
+    else setCollapsed(!isCollapsed());
   });
-  backdrop.addEventListener('click', function () {
-    closeDrawer();
-    menuToggle.focus();
+  menuFab.addEventListener('click', function () {
+    openDrawer();
+    focusActive();
   });
+  backdrop.addEventListener('click', dismissDrawer);
   narrow.addEventListener('change', closeDrawer);
 
   /* ---------- 테마 ---------- */
   function isDark() { return document.documentElement.dataset.theme === 'dark'; }
-  function syncTheme() { themeToggle.textContent = isDark() ? '밝은 화면으로' : '어두운 화면으로'; }
+  function syncTheme() {
+    var label = isDark() ? '밝은 화면으로' : '어두운 화면으로';
+    themeToggle.replaceChildren(
+      icon(isDark() ? ICON_SUN : ICON_MOON),
+      el('span', { 'class': 'label', text: label })
+    );
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+  }
   themeToggle.addEventListener('click', function () {
     var next = isDark() ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
@@ -495,25 +593,25 @@
       e.preventDefault();
       focusSearch();
     } else if (e.key === 'Escape' && drawerIsOpen()) {
-      closeDrawer();
-      menuToggle.focus();
+      dismissDrawer();
     }
   });
 
-  tabbar.addEventListener('keydown', function (e) {
+  tablist.addEventListener('keydown', function (e) {
     var id = e.target.getAttribute('data-tab');
     if (!id) return;
-    var buttons = Array.from(tabbar.querySelectorAll('[role="tab"]'));
+    var buttons = Array.from(tablist.querySelectorAll('[role="tab"]'));
     var i = buttons.indexOf(e.target);
     var next = {
-      ArrowRight: (i + 1) % buttons.length,
-      ArrowLeft: (i - 1 + buttons.length) % buttons.length,
+      ArrowDown: (i + 1) % buttons.length,
+      ArrowUp: (i - 1 + buttons.length) % buttons.length,
       Home: 0,
       End: buttons.length - 1
     }[e.key];
     if (next !== undefined) {
       e.preventDefault();
-      buttons[next].focus();
+      buttons[next].focus({ preventScroll: true });
+      showInTablist(buttons[next].parentNode);
     } else if (e.key === 'Delete' && id !== HOME) {
       e.preventDefault();
       closeTab(id);
@@ -525,6 +623,7 @@
     e.preventDefault();
     closeDrawer();
     activate(HOME, 'push');
+    focusActive();
   });
 
   window.addEventListener('hashchange', fromHash);

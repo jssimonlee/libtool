@@ -7,6 +7,10 @@
  * description 한 줄 설명
  * url         도구 주소 (https://)
  * category    분류
+ * color       도구 고유 색 (#rrggbb). 흰 아이콘이 올라가므로 조금 진한 색을 씁니다.
+ *             어두운 화면용 색은 자동으로 만들어집니다. 생략하면 기본 강조색을 씁니다.
+ * icon        아이콘 이름: tag, book-search, calendar-chat, table-clock, calendar-check
+ *             (그림은 app.js의 ICONS에 있습니다. 생략하면 이름 첫 글자를 보여줍니다.)
  * source      소스 저장소 주소 (없으면 줄을 생략)
  * external    true면 창 안에 넣지 않고 새 탭에서 연다 (사이트가 iframe 삽입을 막는 경우)
  */
@@ -16,7 +20,9 @@ window.LIBTOOL_TOOLS = [
     name: '서가 청구기호 라벨 만들기',
     description: '폼텍 3621 라벨용지에 맞춰 서가 라벨을 인쇄합니다.',
     url: 'https://jssimonlee.github.io/3621/',
-    category: '장서 관리'
+    category: '장서 관리',
+    color: '#a8512b',
+    icon: 'tag'
   },
   {
     id: 'hsbook',
@@ -24,6 +30,8 @@ window.LIBTOOL_TOOLS = [
     description: '도서 구입 전 ISBN으로 화성시 도서관 소장 여부를 확인합니다.',
     url: 'https://hsbook.pages.dev/',
     category: '수서',
+    color: '#2d5f9e',
+    icon: 'book-search',
     external: true
   },
   {
@@ -32,6 +40,8 @@ window.LIBTOOL_TOOLS = [
     description: '도서관별 강좌를 강좌명·대상·장소·무료 여부로 검색합니다.',
     url: 'https://jssimonlee.github.io/libLect/',
     category: '강좌',
+    color: '#74509b',
+    icon: 'calendar-chat',
     source: 'https://github.com/jssimonlee/libLect'
   },
   {
@@ -39,7 +49,9 @@ window.LIBTOOL_TOOLS = [
     name: '기간제근로자 출근관리부',
     description: '기간제근로자 출근관리부를 자동으로 만듭니다.',
     url: 'https://jssimonlee.github.io/timesheet',
-    category: '근무 관리'
+    category: '근무 관리',
+    color: '#2f7350',
+    icon: 'table-clock'
   },
   {
     id: 'workday',
@@ -47,6 +59,8 @@ window.LIBTOOL_TOOLS = [
     description: '공무직의 2개월 근무일을 계산합니다.',
     url: 'https://jssimonlee.github.io/workday',
     category: '근무 관리',
+    color: '#9c4263',
+    icon: 'calendar-check',
     source: 'https://github.com/jssimonlee/workday'
   }
 ];

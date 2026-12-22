@@ -18,26 +18,37 @@
   <aside class="sidebar" id="app-sidebar" aria-label="도구 메뉴">
     <div class="brand">
       <a href="#" id="brand-link">도서관 툴</a>
+      <!-- 넓은 화면: 메뉴 접기/펼치기, 좁은 화면: 서랍 닫기 -->
+      <button type="button" class="icon-btn" id="menu-toggle" aria-controls="app-sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9.500 5v14"/></svg>
+      </button>
     </div>
     <div class="search">
       <label class="sr-only" for="app-search">도구 검색</label>
       <input type="search" id="app-search" placeholder="도구 검색" autocomplete="off" spellcheck="false" aria-keyshortcuts="Control+K Meta+K">
       <kbd id="search-key" aria-hidden="true">Ctrl K</kbd>
     </div>
+    <!-- 접힌 메뉴에서만 보인다. 누르면 메뉴를 펼치고 검색창으로 간다. -->
+    <button type="button" class="icon-btn rail-search" id="rail-search" aria-label="도구 검색" title="도구 검색">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l5 5"/></svg>
+    </button>
+    <section class="open-tools" aria-labelledby="open-title">
+      <h2 class="side-title" id="open-title">열린 도구</h2>
+      <div class="tablist" id="app-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="open-title"></div>
+    </section>
     <nav class="tool-nav" id="app-nav" aria-label="도구 목록"></nav>
+    <div class="current-tool" id="app-current" role="group" aria-label="현재 도구" hidden></div>
     <div class="sidebar-foot">
-      <button type="button" class="btn" id="theme-toggle"></button>
+      <button type="button" class="side-btn" id="theme-toggle"></button>
     </div>
   </aside>
   <div class="backdrop" id="app-backdrop" hidden></div>
 
   <div class="workspace" id="app-workspace">
-    <header class="topbar">
-      <button type="button" class="icon-btn" id="menu-toggle" aria-controls="app-sidebar" aria-label="도구 메뉴 열기/접기" title="도구 메뉴">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-      </button>
-      <div class="tabbar" id="app-tabs" role="tablist" aria-label="열린 도구"></div>
-    </header>
+    <!-- 좁은 화면에서만 보이는 작은 메뉴 버튼 -->
+    <button type="button" class="menu-fab" id="menu-fab" aria-controls="app-sidebar" aria-expanded="false" aria-label="도구 메뉴 열기" title="도구 메뉴">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <main class="panels" id="app-panels">
       <section class="home" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
         <noscript><p class="empty">이 페이지를 쓰려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
