@@ -199,12 +199,7 @@
         el('div', { 'class': 'card-foot' }, [
           el('span', { 'class': 'card-go', 'aria-hidden': 'true' }, [
             el('span', { text: '열기' }), el('span', { 'class': 'arrow', text: '→' })
-          ]),
-          t.source ? el('a', {
-            'class': 'source', href: t.source, target: '_blank', rel: 'noopener',
-            'data-key': 'card-source-' + t.id,
-            'aria-label': t.name + ' 소스 보기 (새 탭)', text: '소스 보기'
-          }) : null
+          ])
         ])
       ])
     ]);
@@ -289,7 +284,7 @@
     else if (bottom > tablist.scrollTop + tablist.clientHeight) tablist.scrollTop = bottom - tablist.clientHeight;
   }
 
-  // 지금 보고 있는 도구의 동작 버튼 (새로고침, 새 탭, 소스)
+  // 지금 보고 있는 도구의 동작 버튼 (새로고침, 새 탭에서 열기)
   function renderCurrent() {
     var tab = findTab(active);
     var tool = byId.get(active);
@@ -320,9 +315,8 @@
             if (narrow.matches) focusActive();
           }
         }, [icon(ICON_RELOAD), el('span', { 'class': 'label', text: '새로고침' })]),
-        link('current-open', tool.url, '새 탭', '새 탭에서 열기',
-          tool.external ? '새 탭에서 열기' : '새 탭에서 열기 (화면이 비어 있을 때도 누르세요)', ICON_NEW_TAB),
-        tool.source ? link('current-source', tool.source, '소스', '소스 보기 (새 탭)', '소스 보기', ICON_CODE) : null
+        link('current-open', tool.url, '새 탭에서 열기', '새 탭에서 열기',
+          tool.external ? '새 탭에서 열기' : '새 탭에서 열기 (화면이 비어 있을 때도 누르세요)', ICON_NEW_TAB)
       ])
     ]);
   }
