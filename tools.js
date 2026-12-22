@@ -1,0 +1,50 @@
+/*
+ * 도구 목록. 도구를 추가하거나 고칠 때는 이 파일만 수정하면 됩니다.
+ *
+ * id          주소 뒤 #에 쓰이는 고유 이름. 영문 소문자·숫자·하이픈만 사용하고 서로 겹치지 않게 합니다.
+ *             ("home"은 첫 화면용이라 쓸 수 없습니다.)
+ * name        화면에 보이는 도구 이름
+ * description 한 줄 설명
+ * url         도구 주소 (https://)
+ * category    분류
+ * source      소스 저장소 주소 (없으면 줄을 생략)
+ */
+window.LIBTOOL_TOOLS = [
+  {
+    id: 'label-3621',
+    name: '서가 청구기호 라벨 만들기',
+    description: '폼텍 3621 라벨용지에 맞춰 서가 라벨을 인쇄합니다.',
+    url: 'https://jssimonlee.github.io/3621/',
+    category: '장서 관리'
+  },
+  {
+    id: 'hsbook',
+    name: '도서관 소장 확인 (수서용)',
+    description: '도서 구입 전 ISBN으로 화성시 도서관 소장 여부를 확인합니다.',
+    url: 'https://hsbook.pages.dev/',
+    category: '수서'
+  },
+  {
+    id: 'liblect',
+    name: '화성시 도서관 강좌 검색',
+    description: '도서관별 강좌를 강좌명·대상·장소·무료 여부로 검색합니다.',
+    url: 'https://jssimonlee.github.io/libLect/',
+    category: '강좌',
+    source: 'https://github.com/jssimonlee/libLect'
+  },
+  {
+    id: 'timesheet',
+    name: '기간제근로자 출근관리부',
+    description: '기간제근로자 출근관리부를 자동으로 만듭니다.',
+    url: 'https://jssimonlee.github.io/timesheet',
+    category: '근무 관리'
+  },
+  {
+    id: 'workday',
+    name: '공무직 근무일 계산기',
+    description: '공무직의 2개월 근무일을 계산합니다.',
+    url: 'https://jssimonlee.github.io/workday',
+    category: '근무 관리',
+    source: 'https://github.com/jssimonlee/workday'
+  }
+];

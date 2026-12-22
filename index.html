@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도서관 툴</title>
+  <meta name="description" content="도서관 업무용 웹 도구를 한 창에서 탭으로 여는 도구 모음">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5f5b'/%3E%3Cpath d='M8 7h4v18H8zM14 7h4v18h-4zM20.2 8.1l3.8-1 4 17-3.8 1z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    // 화면이 그려지기 전에 저장된 테마를 적용해 깜빡임을 막는다.
+    try {
+      if (localStorage.getItem('libtool:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) { /* 저장소를 쓸 수 없으면 밝은 화면 */ }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="app-sidebar" aria-label="도구 메뉴">
+    <div class="brand">
+      <a href="#" id="brand-link">도서관 툴</a>
+    </div>
+    <div class="search">
+      <label class="sr-only" for="app-search">도구 검색</label>
+      <input type="search" id="app-search" placeholder="도구 검색" autocomplete="off" spellcheck="false" aria-keyshortcuts="Control+K Meta+K">
+      <kbd id="search-key" aria-hidden="true">Ctrl K</kbd>
+    </div>
+    <nav class="tool-nav" id="app-nav" aria-label="도구 목록"></nav>
+    <div class="sidebar-foot">
+      <button type="button" class="btn" id="theme-toggle"></button>
+    </div>
+  </aside>
+  <div class="backdrop" id="app-backdrop" hidden></div>
+
+  <div class="workspace" id="app-workspace">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="menu-toggle" aria-controls="app-sidebar" aria-label="도구 메뉴 열기/접기" title="도구 메뉴">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <div class="tabbar" id="app-tabs" role="tablist" aria-label="열린 도구"></div>
+    </header>
+    <main class="panels" id="app-panels">
+      <section class="home" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
+        <noscript><p class="empty">이 페이지를 쓰려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      </section>
+    </main>
+  </div>
+  <div class="sr-only" id="app-live" role="status"></div>
+
+  <script src="tools.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
