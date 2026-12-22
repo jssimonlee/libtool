@@ -17,7 +17,7 @@
 window.LIBTOOL_TOOLS = [
   {
     id: 'label-3621',
-    name: '서가 청구기호 라벨 만들기',
+    name: '서가 라벨',
     description: '폼텍 3621 라벨용지에 맞춰 서가 라벨을 인쇄합니다.',
     url: 'https://jssimonlee.github.io/3621/',
     category: '장서 관리',
@@ -26,7 +26,7 @@ window.LIBTOOL_TOOLS = [
   },
   {
     id: 'hsbook',
-    name: '도서관 소장 확인 (수서용)',
+    name: '책 소장 확인(수서용)',
     description: '도서 구입 전 ISBN으로 화성시 도서관 소장 여부를 확인합니다.',
     url: 'https://hsbook-embed.jssimonlee.workers.dev/',
     category: '수서',
@@ -35,7 +35,7 @@ window.LIBTOOL_TOOLS = [
   },
   {
     id: 'liblect',
-    name: '화성시 도서관 강좌 검색',
+    name: '강좌 검색',
     description: '도서관별 강좌를 강좌명·대상·장소·무료 여부로 검색합니다.',
     url: 'https://jssimonlee.github.io/libLect/',
     category: '강좌',
@@ -45,7 +45,7 @@ window.LIBTOOL_TOOLS = [
   },
   {
     id: 'liblect-rules',
-    name: '규정·이용안내 검색',
+    name: '규정 검색',
     description: '공식 이용안내와 화성시 시립도서관 운영규정에서 근거를 바로 찾습니다.',
     url: 'https://jssimonlee.github.io/libLect/#rules',
     category: '규정',
@@ -55,8 +55,8 @@ window.LIBTOOL_TOOLS = [
   },
   {
     id: 'timesheet',
-    name: '기간제근로자 출근관리부',
-    description: '기간제근로자 출근관리부를 자동으로 만듭니다.',
+    name: '출근관리부',
+    description: '출근관리부를 자동으로 만듭니다.',
     url: 'https://jssimonlee.github.io/timesheet',
     category: '근무 관리',
     color: '#2f7350',
@@ -64,7 +64,7 @@ window.LIBTOOL_TOOLS = [
   },
   {
     id: 'workday',
-    name: '공무직 근무일 계산기',
+    name: '근무일 계산',
     description: '공무직의 2개월 근무일을 계산합니다.',
     url: 'https://jssimonlee.github.io/workday',
     category: '근무 관리',

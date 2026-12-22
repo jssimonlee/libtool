@@ -6,12 +6,12 @@
 
 | 도구 | 설명 | 분류 | 바로 열기 | 소스 |
 | --- | --- | --- | --- | --- |
-| [서가 청구기호 라벨 만들기](https://jssimonlee.github.io/3621/) | 폼텍 3621 라벨용지용 서가 라벨 인쇄 | 장서 관리 | `#label-3621` | |
-| [도서관 소장 확인 (수서용)](https://hsbook.pages.dev/) | 구입 전 ISBN으로 화성시 도서관 소장 여부 확인 | 수서 | `#hsbook` | |
-| [화성시 도서관 강좌 검색](https://jssimonlee.github.io/libLect/) | 강좌명·대상·장소·무료 여부로 강좌 검색 | 강좌 | `#liblect` | [libLect](https://github.com/jssimonlee/libLect) |
-| [규정·이용안내 검색](https://jssimonlee.github.io/libLect/#rules) | 공식 이용안내와 운영규정에서 근거 검색 | 규정 | `#liblect-rules` | [libLect](https://github.com/jssimonlee/libLect) |
-| [기간제근로자 출근관리부](https://jssimonlee.github.io/timesheet) | 출근관리부 자동 생성 | 근무 관리 | `#timesheet` | |
-| [공무직 근무일 계산기](https://jssimonlee.github.io/workday) | 2개월 근무일 계산 | 근무 관리 | `#workday` | [workday](https://github.com/jssimonlee/workday) |
+| [서가 라벨](https://jssimonlee.github.io/3621/) | 폼텍 3621 라벨용지용 서가 라벨 인쇄 | 장서 관리 | `#label-3621` | |
+| [책 소장 확인(수서용)](https://hsbook.pages.dev/) | 구입 전 ISBN으로 화성시 도서관 소장 여부 확인 | 수서 | `#hsbook` | |
+| [강좌 검색](https://jssimonlee.github.io/libLect/) | 강좌명·대상·장소·무료 여부로 강좌 검색 | 강좌 | `#liblect` | [libLect](https://github.com/jssimonlee/libLect) |
+| [규정 검색](https://jssimonlee.github.io/libLect/#rules) | 공식 이용안내와 운영규정에서 근거 검색 | 규정 | `#liblect-rules` | [libLect](https://github.com/jssimonlee/libLect) |
+| [출근관리부](https://jssimonlee.github.io/timesheet) | 출근관리부 자동 생성 | 근무 관리 | `#timesheet` | |
+| [근무일 계산](https://jssimonlee.github.io/workday) | 2개월 근무일 계산 | 근무 관리 | `#workday` | [workday](https://github.com/jssimonlee/workday) |
 
 앱 주소 뒤에 `#workday`처럼 붙이면 그 도구가 바로 열립니다.
 
