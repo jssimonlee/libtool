@@ -267,6 +267,8 @@
         }, [icon(ICON_CLOSE)])
       ]);
     }
+    var count = document.getElementById('open-count');
+    if (count) count.textContent = String(openTabs.length);
     var scroll = tablist.scrollTop;
     redraw(tablist, [
       tab(HOME, '홈', el('span', { 'class': 'tool-icon home-icon', 'aria-hidden': 'true' }, [icon(ICON_HOME)]))
@@ -294,8 +296,12 @@
     current.hidden = !tab;
     if (!tab) {
       current.replaceChildren();
+      current.className = 'current-tool';
+      current.removeAttribute('style');
       return;
     }
+    current.className = 'current-tool tinted';
+    if (tint(tool)) current.setAttribute('style', tint(tool));
     function link(key, href, text, label, title, path) {
       return el('a', {
         'class': 'side-btn', 'data-key': key, href: href, target: '_blank', rel: 'noopener',

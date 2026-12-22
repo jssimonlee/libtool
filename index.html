@@ -12,7 +12,7 @@
       if (localStorage.getItem('libtool:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch (e) { /* 저장소를 쓸 수 없으면 밝은 화면 */ }
   </script>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <aside class="sidebar" id="app-sidebar" aria-label="도구 메뉴">
@@ -33,7 +33,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l5 5"/></svg>
     </button>
     <section class="open-tools" aria-labelledby="open-title">
-      <h2 class="side-title" id="open-title">열린 도구</h2>
+      <h2 class="side-title" id="open-title">열린 도구 <span class="count-badge" id="open-count">0</span></h2>
       <div class="tablist" id="app-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="open-title"></div>
     </section>
     <nav class="tool-nav" id="app-nav" aria-label="도구 목록"></nav>
@@ -57,7 +57,7 @@
   </div>
   <div class="sr-only" id="app-live" role="status"></div>
 
-  <script src="tools.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="tools.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

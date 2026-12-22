@@ -192,25 +192,67 @@ svg {
 .search input:not(:placeholder-shown) + kbd { display: none; }
 .rail-search { display: none; }
 
-.side-title { padding: 8px 8px 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.side-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.count-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
 
-/* 열린 도구(세로 탭)와 전체 도구는 각각 따로 스크롤된다. */
+/* 열린 도구(세로 탭)는 옅은 색 판 위에 올려 전체 도구와 구분한다. */
 .sidebar > .open-tools {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
   min-height: 112px;
   max-height: 45%;
-  padding: 0 8px 6px;
+  margin: 4px 10px 10px;
+  padding: 2px 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+  border-radius: 14px;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 9%, var(--surface)),
+    color-mix(in srgb, var(--accent) 4%, var(--surface)));
+  box-shadow: var(--shadow);
+}
+.open-tools .side-title { color: var(--accent); }
+.open-tools .side-title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 .tablist { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .sidebar > .tool-nav {
   flex: 1 1 0;
   min-height: 112px;
-  padding: 0 8px 8px;
+  padding: 0 10px 8px;
   overflow-y: auto;
-  border-top: 1px solid var(--line);
   scrollbar-width: thin;
+}
+.tool-nav .side-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 
 .tab, .tool-nav li { position: relative; display: flex; align-items: center; border-radius: 7px; }
@@ -232,35 +274,65 @@ svg {
 }
 .tab-btn:focus-visible, .nav-link:focus-visible { outline-offset: -2px; }
 .tab-btn .label, .nav-link .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tab.is-active { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-.tab.is-active .label { color: var(--accent); font-weight: 600; }
+.tab.is-active {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent), var(--shadow);
+}
+.tab.is-active .label { color: var(--accent); font-weight: 700; }
 .tab-close { width: 28px; height: 28px; margin-right: 4px; }
 .tab-close svg { width: 16px; height: 16px; }
 .tool-nav .is-active .label { font-weight: 600; }
+/* 전체 도구 목록에서 이미 열린 도구는 작은 점으로 표시한다. */
+.tool-nav .is-open .nav-link::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent);
+}
 .nav-link .badge { flex: none; color: var(--muted); font-size: 12px; font-weight: 400; }
 
-.current-tool { padding: 0 8px 8px; border-top: 1px solid var(--line); }
-.actions { display: flex; gap: 4px; }
+.current-tool { padding: 2px 12px 12px; border-top: 1px solid var(--line); }
+.current-tool .side-title { color: var(--tool-ink, var(--muted)); }
+.actions { display: flex; gap: 6px; }
 .side-btn {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 34px;
-  padding: 4px 6px;
+  gap: 6px;
+  min-height: 38px;
+  padding: 5px 8px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--surface);
   color: var(--text);
   font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 .side-btn:hover { background: var(--hover); }
 .side-btn svg { flex: none; width: 16px; height: 16px; color: var(--muted); }
 
-.sidebar-foot { padding: 8px; border-top: 1px solid var(--line); }
+/* 현재 도구 버튼은 그 도구 색으로 물들인다. */
+.current-tool .side-btn {
+  border-color: transparent;
+  background: var(--tool-soft, var(--accent-soft));
+  color: var(--tool-ink, var(--accent));
+}
+.current-tool .side-btn svg { color: var(--tool-ink, var(--accent)); }
+.current-tool .side-btn:hover {
+  background: var(--tool-wash, var(--accent-soft));
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.current-tool .side-btn:active { transform: none; box-shadow: none; }
+
+.sidebar-foot { padding: 10px 12px; border-top: 1px solid var(--line); }
 .sidebar-foot .side-btn { width: 100%; }
 
 .backdrop { position: fixed; inset: 0; z-index: 10; background: rgb(0 0 0 / 45%); }
@@ -274,7 +346,7 @@ svg {
 
   .sidebar-collapsed .brand { justify-content: center; padding: 8px 0 4px; }
   .sidebar-collapsed .rail-search { display: inline-grid; align-self: center; margin-bottom: 6px; }
-  .sidebar-collapsed .open-tools { min-height: 52px; padding: 6px 7px; border-top: 1px solid var(--line); }
+  .sidebar-collapsed .open-tools { min-height: 52px; margin: 4px 6px 8px; padding: 6px 4px; }
   .sidebar-collapsed .tool-nav { min-height: 52px; padding: 6px 7px; }
   .sidebar-collapsed :is(.tablist, .tool-nav) { scrollbar-width: none; }
   .sidebar-collapsed :is(.tab-btn, .nav-link) { justify-content: center; min-height: 40px; padding: 0; }
@@ -296,9 +368,9 @@ svg {
   .sidebar-collapsed .tab-close svg { width: 12px; height: 12px; stroke-width: 2.2; }
   .sidebar-collapsed .tab:is(:hover, :focus-within) .tab-close { opacity: 1; pointer-events: auto; }
 
-  .sidebar-collapsed .current-tool { padding: 6px 7px; }
+  .sidebar-collapsed .current-tool { padding: 8px 7px; }
   .sidebar-collapsed .actions { flex-direction: column; }
-  .sidebar-collapsed .sidebar-foot { padding: 6px 7px; }
+  .sidebar-collapsed .sidebar-foot { padding: 8px 7px; }
   .sidebar-collapsed .side-btn { border-color: transparent; }
   .sidebar-collapsed .side-btn svg { width: 19px; height: 19px; }
 }
