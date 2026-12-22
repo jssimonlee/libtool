@@ -9,7 +9,7 @@
  * category    분류
  * color       도구 고유 색 (#rrggbb). 흰 아이콘이 올라가므로 조금 진한 색을 씁니다.
  *             어두운 화면용 색은 자동으로 만들어집니다. 생략하면 기본 강조색을 씁니다.
- * icon        아이콘 이름: tag, book-search, calendar-chat, table-clock, calendar-check
+ * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check
  *             (그림은 app.js의 ICONS에 있습니다. 생략하면 이름 첫 글자를 보여줍니다.)
  * source      소스 저장소 주소 (없으면 줄을 생략)
  * external    true면 창 안에 넣지 않고 새 탭에서 연다 (사이트가 iframe 삽입을 막는 경우)
@@ -42,6 +42,16 @@ window.LIBTOOL_TOOLS = [
     category: '강좌',
     color: '#74509b',
     icon: 'calendar-chat',
+    source: 'https://github.com/jssimonlee/libLect'
+  },
+  {
+    id: 'liblect-rules',
+    name: '규정·이용안내 검색',
+    description: '공식 이용안내와 화성시 시립도서관 운영규정에서 근거를 바로 찾습니다.',
+    url: 'https://jssimonlee.github.io/libLect/#rules',
+    category: '규정',
+    color: '#8a6d1f',
+    icon: 'scale',
     source: 'https://github.com/jssimonlee/libLect'
   },
   {
