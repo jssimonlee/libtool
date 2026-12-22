@@ -28,11 +28,10 @@ window.LIBTOOL_TOOLS = [
     id: 'hsbook',
     name: '도서관 소장 확인 (수서용)',
     description: '도서 구입 전 ISBN으로 화성시 도서관 소장 여부를 확인합니다.',
-    url: 'https://hsbook.pages.dev/',
+    url: 'https://hsbook-embed.jssimonlee.workers.dev/',
     category: '수서',
     color: '#2d5f9e',
-    icon: 'book-search',
-    external: true
+    icon: 'book-search'
   },
   {
     id: 'liblect',
