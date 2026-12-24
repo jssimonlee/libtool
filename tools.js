@@ -7,7 +7,7 @@
  * description 한 줄 설명
  * url         도구 주소 (https://)
  * category    분류
- * color       도구 고유 색 (#rrggbb). 흰 아이콘이 올라가므로 조금 진한 색을 씁니다.
+ * color       분류 색 (#rrggbb). 같은 분류는 같은 색을 써서 아이콘 바탕이 통일됩니다.
  *             어두운 화면용 색은 자동으로 만들어집니다. 생략하면 기본 강조색을 씁니다.
  * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check, download, compare, scan
  *             (그림은 app.js의 ICONS에 있습니다. 생략하면 이름 첫 글자를 보여줍니다.)
@@ -23,9 +23,19 @@ window.LIBTOOL_TOOLS = [
     description: '폼텍 3621 라벨용지에 맞춰 서가 라벨을 인쇄합니다.',
     url: 'https://jssimonlee.github.io/3621/',
     category: '장서 관리',
-    color: '#a8512b',
+    color: '#a85a32',
     icon: 'tag',
     manual: 'https://cafe.naver.com/libtool/15'
+  },
+  {
+    id: 'reg-compare',
+    name: '등록번호 비교',
+    description: '등록번호 목록 두 개를 비교해 교집합·합집합·한쪽에만 있는 번호를 찾아 줍니다.',
+    url: 'https://comp-embed.jssimonlee.workers.dev/',
+    category: '장서 관리',
+    color: '#a85a32',
+    icon: 'compare',
+    manual: 'https://cafe.naver.com/libtool/17'
   },
   {
     id: 'hsbook',
@@ -33,7 +43,7 @@ window.LIBTOOL_TOOLS = [
     description: '도서 구입 전 ISBN으로 화성시 도서관 소장 여부를 확인합니다.',
     url: 'https://hsbook-embed.jssimonlee.workers.dev/',
     category: '수서',
-    color: '#2d5f9e',
+    color: '#3a6ea5',
     icon: 'book-search',
     manual: 'https://cafe.naver.com/libtool/14'
   },
@@ -43,7 +53,7 @@ window.LIBTOOL_TOOLS = [
     description: '도서관별 강좌를 강좌명·대상·장소·무료 여부로 검색합니다.',
     url: 'https://jssimonlee.github.io/libLect/',
     category: '강좌',
-    color: '#74509b',
+    color: '#7a5aa0',
     icon: 'calendar-chat',
     manual: 'https://cafe.naver.com/libtool/13',
     source: 'https://github.com/jssimonlee/libLect'
@@ -54,7 +64,7 @@ window.LIBTOOL_TOOLS = [
     description: '공식 이용안내와 화성시 시립도서관 운영규정에서 근거를 바로 찾습니다.',
     url: 'https://jssimonlee.github.io/libLect/#rules',
     category: '규정',
-    color: '#8a6d1f',
+    color: '#9a7b24',
     icon: 'scale',
     manual: 'https://cafe.naver.com/libtool/13',
     source: 'https://github.com/jssimonlee/libLect'
@@ -65,7 +75,7 @@ window.LIBTOOL_TOOLS = [
     description: '출근관리부를 자동으로 만듭니다.',
     url: 'https://jssimonlee.github.io/timesheet',
     category: '근무 관리',
-    color: '#2f7350',
+    color: '#35795a',
     icon: 'table-clock',
     manual: 'https://cafe.naver.com/libtool/12'
   },
@@ -75,7 +85,7 @@ window.LIBTOOL_TOOLS = [
     description: '공무직의 2개월 근무일을 계산합니다.',
     url: 'https://jssimonlee.github.io/workday',
     category: '근무 관리',
-    color: '#9c4263',
+    color: '#35795a',
     icon: 'calendar-check',
     manual: 'https://cafe.naver.com/libtool/11',
     source: 'https://github.com/jssimonlee/workday'
@@ -86,19 +96,9 @@ window.LIBTOOL_TOOLS = [
     description: '여러 작은도서관의 반납 도서를 한 번에 자동 복귀 처리하는 설치형 스크립트입니다. 설명서 글에서 내려받아 씁니다.',
     url: 'https://cafe.naver.com/libtool/10',
     category: '설치형',
-    color: '#38618c',
+    color: '#3f6d8e',
     icon: 'download',
     kind: 'install'
-    },
-  {
-    id: 'reg-compare',
-    name: '등록번호 비교',
-    description: '등록번호 목록 두 개를 비교해 교집합·합집합·한쪽에만 있는 번호를 찾아 줍니다.',
-    url: 'https://comp-embed.jssimonlee.workers.dev/',
-    category: '장서 관리',
-    color: '#2e7d6b',
-    icon: 'compare',
-    manual: 'https://cafe.naver.com/libtool/17'
   },
   {
     id: 'shelf-scanner',
@@ -106,7 +106,7 @@ window.LIBTOOL_TOOLS = [
     description: '휴대전화 카메라로 책 등의 등록번호 바코드를 연속 스캔하는 안드로이드 앱입니다. 설명서 글에서 내려받아 설치합니다.',
     url: 'https://cafe.naver.com/libtool/16',
     category: '설치형',
-    color: '#4a5d23',
+    color: '#3f6d8e',
     icon: 'scan',
     kind: 'install'
   }

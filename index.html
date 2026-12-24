@@ -12,7 +12,9 @@
       if (localStorage.getItem('libtool:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch (e) { /* 저장소를 쓸 수 없으면 밝은 화면 */ }
   </script>
-  <link rel="stylesheet" href="style.css?v=14">
+  <!-- Pretendard: 맥 기본 글꼴과 느낌이 비슷한 무료 오픈 라이선스(SIL OFL) 글꼴 -->
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <aside class="sidebar" id="app-sidebar" aria-label="도구 메뉴">
@@ -57,7 +59,7 @@
   </div>
   <div class="sr-only" id="app-live" role="status"></div>
 
-  <script src="tools.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="tools.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
