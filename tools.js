@@ -94,7 +94,7 @@ window.LIBTOOL_TOOLS = [
     id: 'reg-compare',
     name: '등록번호 비교',
     description: '등록번호 목록 두 개를 비교해 교집합·합집합·한쪽에만 있는 번호를 찾아 줍니다.',
-    url: 'https://comp.jssimonlee.workers.dev/',
+    url: 'https://comp-embed.jssimonlee.workers.dev/',
     category: '장서 관리',
     color: '#2e7d6b',
     icon: 'compare',
