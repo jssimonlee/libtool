@@ -12,6 +12,7 @@
  * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check
  *             (그림은 app.js의 ICONS에 있습니다. 생략하면 이름 첫 글자를 보여줍니다.)
  * source      소스 저장소 주소 (없으면 줄을 생략)
+ * manual      사용 설명서 주소 (없으면 줄을 생략, 아래 메뉴에 설명서 버튼이 생긴다)
  * external    true면 창 안에 넣지 않고 새 탭에서 연다 (사이트가 iframe 삽입을 막는 경우)
  */
 window.LIBTOOL_TOOLS = [
@@ -22,7 +23,8 @@ window.LIBTOOL_TOOLS = [
     url: 'https://jssimonlee.github.io/3621/',
     category: '장서 관리',
     color: '#a8512b',
-    icon: 'tag'
+    icon: 'tag',
+    manual: 'https://cafe.naver.com/libtool/15'
   },
   {
     id: 'hsbook',
@@ -31,7 +33,8 @@ window.LIBTOOL_TOOLS = [
     url: 'https://hsbook-embed.jssimonlee.workers.dev/',
     category: '수서',
     color: '#2d5f9e',
-    icon: 'book-search'
+    icon: 'book-search',
+    manual: 'https://cafe.naver.com/libtool/14'
   },
   {
     id: 'liblect',
@@ -41,6 +44,7 @@ window.LIBTOOL_TOOLS = [
     category: '강좌',
     color: '#74509b',
     icon: 'calendar-chat',
+    manual: 'https://cafe.naver.com/libtool/13',
     source: 'https://github.com/jssimonlee/libLect'
   },
   {
@@ -51,6 +55,7 @@ window.LIBTOOL_TOOLS = [
     category: '규정',
     color: '#8a6d1f',
     icon: 'scale',
+    manual: 'https://cafe.naver.com/libtool/13',
     source: 'https://github.com/jssimonlee/libLect'
   },
   {
@@ -60,7 +65,8 @@ window.LIBTOOL_TOOLS = [
     url: 'https://jssimonlee.github.io/timesheet',
     category: '근무 관리',
     color: '#2f7350',
-    icon: 'table-clock'
+    icon: 'table-clock',
+    manual: 'https://cafe.naver.com/libtool/12'
   },
   {
     id: 'workday',
@@ -70,6 +76,7 @@ window.LIBTOOL_TOOLS = [
     category: '근무 관리',
     color: '#9c4263',
     icon: 'calendar-check',
+    manual: 'https://cafe.naver.com/libtool/11',
     source: 'https://github.com/jssimonlee/workday'
   }
 ];

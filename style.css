@@ -296,7 +296,9 @@ svg {
 
 .current-tool { padding: 2px 12px 12px; border-top: 1px solid var(--line); }
 .current-tool .side-title { color: var(--tool-ink, var(--muted)); }
-.actions { display: flex; gap: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 새 탭에서 열기는 아래 줄에 전체 너비로 둔다. */
+.current-tool [data-key="current-open"] { flex-basis: 100%; }
 .side-btn {
   display: flex;
   flex: 1 1 auto;
@@ -369,7 +371,8 @@ svg {
   .sidebar-collapsed .tab:is(:hover, :focus-within) .tab-close { opacity: 1; pointer-events: auto; }
 
   .sidebar-collapsed .current-tool { padding: 8px 7px; }
-  .sidebar-collapsed .actions { flex-direction: column; }
+  .sidebar-collapsed .actions { flex-direction: column; flex-wrap: nowrap; }
+  .sidebar-collapsed .current-tool [data-key="current-open"] { flex-basis: auto; }
   .sidebar-collapsed .sidebar-foot { padding: 8px 7px; }
   .sidebar-collapsed .side-btn { border-color: transparent; }
   .sidebar-collapsed .side-btn svg { width: 19px; height: 19px; }

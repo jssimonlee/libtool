@@ -77,6 +77,7 @@
   var ICON_RELOAD = 'M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15';
   var ICON_NEW_TAB = 'M14 4h6v6M20 4l-9 9M18 13.500V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.500';
   var ICON_CODE = 'M8.500 7l-5 5 5 5M15.500 7l5 5-5 5';
+  var ICON_BOOK = 'M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.500 8.500 2M12 6.500c2-1.500 5-2 8.500-2v14c-3.500 0-6.500.500-8.500 2M12 6.500v14';
   var ICON_MOON = 'M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z';
   var ICON_SUN = 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400';
 
@@ -284,7 +285,7 @@
     else if (bottom > tablist.scrollTop + tablist.clientHeight) tablist.scrollTop = bottom - tablist.clientHeight;
   }
 
-  // 지금 보고 있는 도구의 동작 버튼 (새로고침, 새 탭에서 열기)
+  // 지금 보고 있는 도구의 동작 버튼 (새로고침, 설명서, 새 탭에서 열기)
   function renderCurrent() {
     var tab = findTab(active);
     var tool = byId.get(active);
@@ -315,6 +316,8 @@
             if (narrow.matches) focusActive();
           }
         }, [icon(ICON_RELOAD), el('span', { 'class': 'label', text: '새로고침' })]),
+        tool.manual ? link('current-manual', tool.manual, '설명서', '사용 설명서 (새 탭)',
+          '사용 설명서 보기 (새 탭)', ICON_BOOK) : null,
         link('current-open', tool.url, '새 탭에서 열기', '새 탭에서 열기',
           tool.external ? '새 탭에서 열기' : '새 탭에서 열기 (화면이 비어 있을 때도 누르세요)', ICON_NEW_TAB)
       ])
