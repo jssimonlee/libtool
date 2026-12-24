@@ -181,9 +181,8 @@
       var children = [
         toolIcon(t),
         el('span', { 'class': 'label', text: t.name }),
-        isInstall(t)
-          ? el('span', { 'class': 'label badge badge-install', text: '설치형' })
-          : (t.external ? el('span', { 'class': 'label badge', text: '새 탭' }) : null)
+        !isInstall(t) && t.external
+          ? el('span', { 'class': 'label badge', text: '새 탭' }) : null
       ];
       return el('li', { 'class': cls || null }, [
         isInstall(t)
