@@ -12,6 +12,7 @@
 | [규정 검색](https://jssimonlee.github.io/libLect/#rules) | 공식 이용안내와 운영규정에서 근거 검색 | 규정 | `#liblect-rules` | [libLect](https://github.com/jssimonlee/libLect) |
 | [출근관리부](https://jssimonlee.github.io/timesheet) | 출근관리부 자동 생성 | 근무 관리 | `#timesheet` | |
 | [근무일 계산](https://jssimonlee.github.io/workday) | 2개월 근무일 계산 | 근무 관리 | `#workday` | [workday](https://github.com/jssimonlee/workday) |
+| [등록번호 비교](https://comp.jssimonlee.workers.dev/) | 등록번호 목록 두 개 비교 | 장서 관리 | `#reg-compare` | |
 
 앱 주소 뒤에 `#workday`처럼 붙이면 그 도구가 바로 열립니다.
 
@@ -20,6 +21,7 @@
 | 설치형 프로그램 | 설명 | 분류 | 설명서·다운로드 |
 | --- | --- | --- | --- |
 | 작은도서관 자동 복귀 | 여러 작은도서관 반납 도서 자동 복귀 스크립트 | 설치형 | [카페 글](https://cafe.naver.com/libtool/10) |
+| 무선 서가 스캐너 | 휴대전화로 등록번호 바코드 스캔하는 안드로이드 앱 | 설치형 | [카페 글](https://cafe.naver.com/libtool/16) |
 
 ## 사용법
 

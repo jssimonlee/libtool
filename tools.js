@@ -9,7 +9,7 @@
  * category    분류
  * color       도구 고유 색 (#rrggbb). 흰 아이콘이 올라가므로 조금 진한 색을 씁니다.
  *             어두운 화면용 색은 자동으로 만들어집니다. 생략하면 기본 강조색을 씁니다.
- * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check, download
+ * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check, download, compare, scan
  *             (그림은 app.js의 ICONS에 있습니다. 생략하면 이름 첫 글자를 보여줍니다.)
  * source      소스 저장소 주소 (없으면 줄을 생략)
  * manual      사용 설명서 주소 (없으면 줄을 생략, 아래 메뉴에 설명서 버튼이 생긴다)
@@ -88,6 +88,26 @@ window.LIBTOOL_TOOLS = [
     category: '설치형',
     color: '#38618c',
     icon: 'download',
+    kind: 'install'
+    },
+  {
+    id: 'reg-compare',
+    name: '등록번호 비교',
+    description: '등록번호 목록 두 개를 비교해 교집합·합집합·한쪽에만 있는 번호를 찾아 줍니다.',
+    url: 'https://comp.jssimonlee.workers.dev/',
+    category: '장서 관리',
+    color: '#2e7d6b',
+    icon: 'compare',
+    manual: 'https://cafe.naver.com/libtool/17'
+  },
+  {
+    id: 'shelf-scanner',
+    name: '무선 서가 스캐너',
+    description: '휴대전화 카메라로 책 등의 등록번호 바코드를 연속 스캔하는 안드로이드 앱입니다. 설명서 글에서 내려받아 설치합니다.',
+    url: 'https://cafe.naver.com/libtool/16',
+    category: '설치형',
+    color: '#4a5d23',
+    icon: 'scan',
     kind: 'install'
   }
 ];
