@@ -427,7 +427,7 @@ svg {
 }
 .recent-link:hover { border-color: var(--accent); }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
 .card {
   position: relative;
   display: flex;
@@ -444,23 +444,23 @@ svg {
 
 .card-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 16px 10px 14px 18px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 6px 10px 12px;
   background: linear-gradient(120deg, var(--tool-wash), var(--tool-soft));
 }
-.card-head .tool-icon { width: 54px; height: 54px; border-radius: 14px; font-size: 24px; }
-.card-head .tool-icon svg { width: 32px; height: 32px; stroke-width: 1.5; }
-.card-head .star { margin-top: -6px; }
+.card-head .tool-icon { width: 40px; height: 40px; border-radius: 11px; font-size: 18px; }
+.card-head .tool-icon svg { width: 24px; height: 24px; stroke-width: 1.5; }
+.card-head .star { margin-left: auto; }
 .card-head .star:hover { background: var(--surface); }
 
-.card-body { display: flex; flex: 1; flex-direction: column; padding: 14px 18px 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.card-body { display: flex; flex: 1; flex-direction: column; padding: 10px 14px 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 9px;
+  padding: 0 7px;
   border: 1px solid transparent;
   border-radius: 99px;
   background: var(--tool-soft);
@@ -470,15 +470,24 @@ svg {
 }
 .chip-line { border-color: var(--line); background: none; color: var(--muted); font-weight: 400; }
 .chip svg { width: 12px; height: 12px; }
-.card h3 { font-size: 17px; line-height: 1.4; }
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card h3 { font-size: 16px; line-height: 1.35; }
 .card-link { text-decoration: none; }
 /* 카드 전체를 누를 수 있게 링크 영역을 넓힌다. */
 .card-link::after { position: absolute; inset: 0; content: ""; }
 .card-link:focus-visible { outline: none; }
-.card p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.card p {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .card .star, .card .source { position: relative; z-index: 1; }
-.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; }
-.card-go { display: inline-flex; gap: 5px; color: var(--tool-ink); font-size: 14px; font-weight: 600; }
+.card-go { flex: none; color: var(--tool-ink); font-size: 16px; font-weight: 700; }
 .arrow { transition: transform 0.16s ease; }
 .card:hover .arrow { transform: translateX(3px); }
 .source { color: var(--muted); font-size: 12px; text-underline-offset: 3px; }

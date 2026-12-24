@@ -214,9 +214,6 @@
     return el('li', { 'class': 'card tinted', style: tint(t) }, [
       el('div', { 'class': 'card-head' }, [
         toolIcon(t),
-        favoriteButton(t, 'card-star-')
-      ]),
-      el('div', { 'class': 'card-body' }, [
         el('div', { 'class': 'chips' }, [
           el('span', { 'class': 'chip', text: t.category }),
           isInstall(t) ? el('span', { 'class': 'chip chip-line' }, [
@@ -225,16 +222,18 @@
             icon(ICON_NEW_TAB), el('span', { text: '새 탭에서 열림' })
           ]) : null)
         ]),
-        el('h3', {}, [isInstall(t)
-          ? installLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])
-          : toolLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])]),
-        el('p', { text: t.description }),
-        el('div', { 'class': 'card-foot' }, [
+        favoriteButton(t, 'card-star-')
+      ]),
+      el('div', { 'class': 'card-body' }, [
+        el('div', { 'class': 'card-title' }, [
+          el('h3', {}, [isInstall(t)
+            ? installLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])
+            : toolLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])]),
           el('span', { 'class': 'card-go', 'aria-hidden': 'true' }, [
-            el('span', { text: isInstall(t) ? '설명서·다운로드' : '열기' }),
             el('span', { 'class': 'arrow', text: '→' })
           ])
-        ])
+        ]),
+        el('p', { text: t.description })
       ])
     ]);
   }
