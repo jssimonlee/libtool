@@ -69,7 +69,8 @@
     'calendar-chat': 'M20 10V6.500A1.500 1.500 0 0 0 18.500 5h-13A1.500 1.500 0 0 0 4 6.500v12A1.500 1.500 0 0 0 5.500 20H9M4 9.500h16M8 3v4M16 3v4M13 13h7a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-3.500L14 21v-2h-1a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z',
     'table-clock': 'M20 10V5.500A1.500 1.500 0 0 0 18.500 4h-14A1.500 1.500 0 0 0 3 5.500v12A1.500 1.500 0 0 0 4.500 19H10M3 9h17M3 14h7.500M9 9v10M17 12.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM17 14.800V17l1.600 1',
     'calendar-check': 'M5.500 5h13A1.500 1.500 0 0 1 20 6.500v12a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500v-12A1.500 1.500 0 0 1 5.500 5zM4 9.500h16M8 3v4M16 3v4M8.800 14.600l2.200 2.200 4.200-4.200',
-    'scale': 'M12 3.500v17M8 20.500h8M12 6H5m7 0h7M5 6l-2.500 6a3.500 3.500 0 0 0 5 0L5 6zM19 6l-2.500 6a3.500 3.500 0 0 0 5 0L19 6z'
+    'scale': 'M12 3.500v17M8 20.500h8M12 6H5m7 0h7M5 6l-2.500 6a3.500 3.500 0 0 0 5 0L5 6zM19 6l-2.500 6a3.500 3.500 0 0 0 5 0L19 6z',
+    'download': 'M12 4v10.500M7 10.500l5 5 5-5M4.500 19.500h15'
   };
   var ICON_HOME = 'M4 11l8-7 8 7M6 9.500V20h4.500v-5.500h3V20H18V9.500';
   var ICON_STAR = 'M12 3.400l2.600 5.500 6 .8-4.400 4.200 1.100 6-5.300-2.900-5.300 2.900 1.100-6-4.400-4.200 6-.8z';
@@ -147,6 +148,16 @@
     }, attrs), children);
   }
 
+  // 설치형 프로그램은 탭으로 열지 않고 설명서·다운로드 글로 바로 간다.
+  function isInstall(tool) { return tool.kind === 'install'; }
+  function installLink(tool, attrs, key, children) {
+    return el('a', Object.assign({
+      href: tool.url, target: '_blank', rel: 'noopener',
+      'data-key': key + tool.id,
+      onclick: function () { closeDrawer(); }
+    }, attrs), children);
+  }
+
   function favoriteButton(tool, key) {
     var on = isFavorite(tool.id);
     return el('button', {
@@ -162,23 +173,39 @@
 
   function renderNav() {
     var list = visibleTools();
+    var web = list.filter(function (t) { return !isInstall(t); });
+    var install = list.filter(isInstall);
+    var query = search.value.trim();
+    function navItem(t) {
+      var cls = [active === t.id ? 'is-active' : '', findTab(t.id) ? 'is-open' : ''].join(' ').trim();
+      var children = [
+        toolIcon(t),
+        el('span', { 'class': 'label', text: t.name }),
+        isInstall(t)
+          ? el('span', { 'class': 'label badge badge-install', text: '설치형' })
+          : (t.external ? el('span', { 'class': 'label badge', text: '새 탭' }) : null)
+      ];
+      return el('li', { 'class': cls || null }, [
+        isInstall(t)
+          ? installLink(t, {
+              'class': 'nav-link',
+              title: t.name + ' · 설치형 프로그램 (설명서·다운로드 글로 이동)',
+              'aria-label': t.name + ' 설치형 프로그램, 설명서 글로 이동 (새 탭)'
+            }, 'nav-', children)
+          : toolLink(t, {
+              'class': 'nav-link',
+              title: t.name + ' · ' + t.category,
+              'aria-label': t.name + (t.external ? ' (새 탭에서 열림)' : '')
+            }, 'nav-', children),
+        favoriteButton(t, 'nav-star-')
+      ]);
+    }
     redraw(nav, [
-      el('h2', { 'class': 'side-title', text: search.value.trim() ? '검색 결과 ' + list.length + '개' : '전체 도구' }),
-      list.length ? el('ul', {}, list.map(function (t) {
-        var cls = [active === t.id ? 'is-active' : '', findTab(t.id) ? 'is-open' : ''].join(' ').trim();
-        return el('li', { 'class': cls || null }, [
-          toolLink(t, {
-            'class': 'nav-link',
-            title: t.name + ' · ' + t.category,
-            'aria-label': t.name + (t.external ? ' (새 탭에서 열림)' : '')
-          }, 'nav-', [
-            toolIcon(t),
-            el('span', { 'class': 'label', text: t.name }),
-            t.external ? el('span', { 'class': 'label badge', text: '새 탭' }) : null
-          ]),
-          favoriteButton(t, 'nav-star-')
-        ]);
-      })) : el('p', { 'class': 'empty', text: '검색 결과가 없습니다.' })
+      el('h2', { 'class': 'side-title', text: query ? '검색 결과 ' + web.length + '개' : '전체 도구' }),
+      web.length ? el('ul', {}, web.map(navItem))
+        : el('p', { 'class': 'empty', text: '검색 결과가 없습니다.' }),
+      install.length ? el('h2', { 'class': 'side-title install-title', text: '설치형 프로그램' }) : null,
+      install.length ? el('ul', {}, install.map(navItem)) : null
     ]);
   }
 
@@ -191,15 +218,20 @@
       el('div', { 'class': 'card-body' }, [
         el('div', { 'class': 'chips' }, [
           el('span', { 'class': 'chip', text: t.category }),
-          t.external ? el('span', { 'class': 'chip chip-line' }, [
+          isInstall(t) ? el('span', { 'class': 'chip chip-line' }, [
+            icon(ICON_NEW_TAB), el('span', { text: '내려받아 쓰는 프로그램' })
+          ]) : (t.external ? el('span', { 'class': 'chip chip-line' }, [
             icon(ICON_NEW_TAB), el('span', { text: '새 탭에서 열림' })
-          ]) : null
+          ]) : null)
         ]),
-        el('h3', {}, [toolLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])]),
+        el('h3', {}, [isInstall(t)
+          ? installLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])
+          : toolLink(t, { 'class': 'card-link' }, 'card-', [el('span', { text: t.name })])]),
         el('p', { text: t.description }),
         el('div', { 'class': 'card-foot' }, [
           el('span', { 'class': 'card-go', 'aria-hidden': 'true' }, [
-            el('span', { text: '열기' }), el('span', { 'class': 'arrow', text: '→' })
+            el('span', { text: isInstall(t) ? '설명서·다운로드' : '열기' }),
+            el('span', { 'class': 'arrow', text: '→' })
           ])
         ])
       ])
@@ -208,6 +240,8 @@
 
   function renderHome() {
     var list = visibleTools();
+    var web = list.filter(function (t) { return !isInstall(t); });
+    var install = list.filter(isInstall);
     var query = search.value.trim();
     var showRecent = !query && recent.length > 0;
 
@@ -221,7 +255,7 @@
           el('h2', { text: '최근 사용' }),
           el('button', { type: 'button', 'class': 'text-btn', text: '기록 지우기', onclick: clearRecent })
         ]),
-        el('ul', {}, recent.map(function (id) {
+        el('ul', {}, recent.filter(function (id) { return !isInstall(byId.get(id)); }).map(function (id) {
           var t = byId.get(id);
           return el('li', {}, [
             toolLink(t, { 'class': 'recent-link' }, 'recent-', [toolIcon(t), el('span', { text: t.name })])
@@ -230,12 +264,19 @@
       ]) : null,
       el('section', {}, [
         el('div', { 'class': 'section-head' }, [
-          el('h2', { text: query ? '‘' + query + '’ 검색 결과 ' + list.length + '개' : '전체 도구' }),
+          el('h2', { text: query ? '‘' + query + '’ 검색 결과 ' + web.length + '개' : '전체 도구' }),
           query ? el('button', { type: 'button', 'class': 'text-btn', text: '검색 지우기', onclick: function () { setQuery(''); } }) : null
         ]),
-        list.length ? el('ul', { 'class': 'cards' }, list.map(card))
+        web.length ? el('ul', { 'class': 'cards' }, web.map(card))
           : el('p', { 'class': 'empty', text: '이름, 설명, 분류에 맞는 도구가 없습니다.' })
-      ])
+      ]),
+      install.length ? el('section', { 'class': 'install-section' }, [
+        el('div', { 'class': 'section-head' }, [
+          el('h2', { text: '설치형 프로그램' }),
+          el('span', { 'class': 'section-note', text: '내려받아 설치해서 쓰는 프로그램입니다' })
+        ]),
+        el('ul', { 'class': 'cards' }, install.map(card))
+      ]) : null
     ]);
   }
 
@@ -422,7 +463,7 @@
   // mode: 'push' 방문 기록 추가 / 'replace' 현재 기록 교체 / 'none' 주소는 그대로
   function activate(id, mode) {
     var tool = byId.get(id);
-    if (!tool) id = HOME;
+    if (!tool || isInstall(tool)) { tool = null; id = HOME; }
     if (tool && !findTab(id)) createTab(tool);
     var changed = active !== id;
     active = id;
@@ -514,8 +555,12 @@
   search.addEventListener('keydown', function (e) {
     if (e.isComposing) return; // 한글 조합 중의 Enter는 글자 확정용
     if (e.key === 'Enter') {
-      var first = visibleTools()[0];
-      if (search.value.trim() && first) {
+      var found = visibleTools();
+      var first = found.filter(function (t) { return !isInstall(t); })[0];
+      if (search.value.trim() && !first && found[0]) {
+        e.preventDefault();
+        window.open(found[0].url, '_blank', 'noopener');
+      } else if (search.value.trim() && first) {
         e.preventDefault();
         chooseTool(first.id);
       }

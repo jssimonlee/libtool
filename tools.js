@@ -9,11 +9,12 @@
  * category    분류
  * color       도구 고유 색 (#rrggbb). 흰 아이콘이 올라가므로 조금 진한 색을 씁니다.
  *             어두운 화면용 색은 자동으로 만들어집니다. 생략하면 기본 강조색을 씁니다.
- * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check
+ * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check, download
  *             (그림은 app.js의 ICONS에 있습니다. 생략하면 이름 첫 글자를 보여줍니다.)
  * source      소스 저장소 주소 (없으면 줄을 생략)
  * manual      사용 설명서 주소 (없으면 줄을 생략, 아래 메뉴에 설명서 버튼이 생긴다)
  * external    true면 창 안에 넣지 않고 새 탭에서 연다 (사이트가 iframe 삽입을 막는 경우)
+ * kind        'install'이면 설치형 프로그램으로 따로 구분하고, 누르면 url로 바로 간다
  */
 window.LIBTOOL_TOOLS = [
   {
@@ -78,5 +79,15 @@ window.LIBTOOL_TOOLS = [
     icon: 'calendar-check',
     manual: 'https://cafe.naver.com/libtool/11',
     source: 'https://github.com/jssimonlee/workday'
+  },
+  {
+    id: 'small-lib-return',
+    name: '작은도서관 자동 복귀',
+    description: '여러 작은도서관의 반납 도서를 한 번에 자동 복귀 처리하는 설치형 스크립트입니다. 설명서 글에서 내려받아 씁니다.',
+    url: 'https://cafe.naver.com/libtool/10',
+    category: '설치형',
+    color: '#38618c',
+    icon: 'download',
+    kind: 'install'
   }
 ];
