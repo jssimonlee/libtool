@@ -412,6 +412,8 @@ svg {
 .home section { margin-top: 24px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .section-head h2 { font-size: 16px; }
+.install-head { justify-content: flex-start; }
+.section-note { color: var(--muted); font-size: 13px; font-weight: 400; }
 
 .recent ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .recent-link {

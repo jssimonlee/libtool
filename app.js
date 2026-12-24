@@ -216,9 +216,7 @@
         toolIcon(t),
         el('div', { 'class': 'chips' }, [
           el('span', { 'class': 'chip', text: t.category }),
-          isInstall(t) ? el('span', { 'class': 'chip chip-line' }, [
-            icon(ICON_NEW_TAB), el('span', { text: '내려받아 쓰는 프로그램' })
-          ]) : (t.external ? el('span', { 'class': 'chip chip-line' }, [
+          isInstall(t) ? null : (t.external ? el('span', { 'class': 'chip chip-line' }, [
             icon(ICON_NEW_TAB), el('span', { text: '새 탭에서 열림' })
           ]) : null)
         ]),
@@ -271,9 +269,11 @@
           : el('p', { 'class': 'empty', text: '이름, 설명, 분류에 맞는 도구가 없습니다.' })
       ]),
       install.length ? el('section', { 'class': 'install-section' }, [
-        el('div', { 'class': 'section-head' }, [
-          el('h2', { text: '설치형 프로그램' }),
-          el('span', { 'class': 'section-note', text: '내려받아 설치해서 쓰는 프로그램입니다' })
+        el('div', { 'class': 'section-head install-head' }, [
+          el('h2', {}, [
+            el('span', { text: '설치형 프로그램' }),
+            el('span', { 'class': 'section-note', text: ' (내려받아 설치해서 쓰는 프로그램입니다)' })
+          ])
         ]),
         el('ul', { 'class': 'cards' }, install.map(card))
       ]) : null
