@@ -9,7 +9,7 @@
  * category    분류
  * color       분류 색 (#rrggbb). 같은 분류는 같은 색을 써서 아이콘 바탕이 통일됩니다.
  *             어두운 화면용 색은 자동으로 만들어집니다. 생략하면 기본 강조색을 씁니다.
- * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check, download, compare, scan
+ * icon        아이콘 이름: tag, book-search, calendar-chat, scale, table-clock, calendar-check, download, compare, scan, printer
  *             (그림은 app.js의 ICONS에 있습니다. 생략하면 이름 첫 글자를 보여줍니다.)
  * source      소스 저장소 주소 (없으면 줄을 생략)
  * manual      사용 설명서 주소 (없으면 줄을 생략, 아래 메뉴에 설명서 버튼이 생긴다)
@@ -108,6 +108,16 @@ window.LIBTOOL_TOOLS = [
     category: '설치형',
     color: '#3f6d8e',
     icon: 'scan',
+    kind: 'install'
+    },
+  {
+    id: 'mini-printer',
+    name: '미니프린터 메모 프린트',
+    description: 'USB로 연결된 80mm 영수증 프린터로 메모나 띠지를 인쇄하는 프로그램입니다. 설명서 글에서 내려받아 씁니다.',
+    url: 'https://cafe.naver.com/libtool/4',
+    category: '설치형',
+    color: '#3f6d8e',
+    icon: 'printer',
     kind: 'install'
   }
 ];
